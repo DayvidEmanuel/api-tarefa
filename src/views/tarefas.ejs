@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Tarefas</title>
+</head>
+<body>
+
+  <h1>Lista de Tarefas</h1>
+
+  <!-- link correto -->
+  <a href="/pagina/tarefas/cadastrar">+ Nova Tarefa</a>
+
+  <hr>
+
+  <% if (!tarefas || tarefas.length === 0) { %>
+    <p>Nenhuma tarefa cadastrada.</p>
+  <% } else { %>
+
+    <ul>
+      <% tarefas.forEach(tarefa => { %>
+        <li>
+          <strong><%= tarefa.titulo %></strong>
+
+          - <%= tarefa.prioridade %>
+
+          - <%= tarefa.concluida ? "Concluída" : "Pendente" %>
+
+          <br><br>
+
+          <!-- Detalhes -->
+          <a href="/pagina/tarefas/<%= tarefa.id %>">Ver detalhes</a>
+
+          <!-- Concluir / Desfazer -->
+          <form 
+            action="/pagina/tarefas/<%= tarefa.id %>/concluir" 
+            method="POST" 
+            style="display:inline;"
+          >
+            <button type="submit">
+              <%= tarefa.concluida ? "Desmarcar" : "Concluir" %>
+            </button>
+          </form>
+
+          <!-- Excluir -->
+          <form 
+            action="/pagina/tarefas/<%= tarefa.id %>/excluir" 
+            method="POST" 
+            style="display:inline;"
+          >
+            <button type="submit">Excluir</button>
+          </form>
+
+        </li>
+
+        <hr>
+
+      <% }) %>
+    </ul>
+
+  <% } %>
+
+</body>
+</html>

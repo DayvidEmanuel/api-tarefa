@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Erro</title>
+</head>
+<body>
+
+  <h1>Ocorreu um erro</h1>
+
+  <% if (mensagem) { %>
+    <p><%= mensagem %></p>
+  <% } else { %>
+    <p>Erro inesperado no sistema.</p>
+  <% } %>
+
+  <br>
+
+  <a href="/pagina/tarefas">Voltar para tarefas</a>
+
+</body>
+</html>

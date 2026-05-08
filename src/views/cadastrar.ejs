@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Cadastrar Tarefa</title>
+</head>
+<body>
+
+  <h1>Cadastrar Nova Tarefa</h1>
+
+  <a href="/pagina/tarefas">Voltar</a>
+
+  <hr>
+
+  <% if (typeof erros !== "undefined" && erros.length > 0) { %>
+    <ul style="color:red;">
+      <% erros.forEach(erro => { %>
+        <li><%= erro %></li>
+      <% }) %>
+    </ul>
+  <% } %>
+
+  <form action="/pagina/tarefas/cadastrar" method="POST">
+    <input type="text" name="titulo" placeholder="Título" required>
+    <textarea name="descricao" placeholder="Descrição"></textarea>
+    <select name="prioridade" required>
+      <option value="alta">Alta</option>
+      <option value="media">Média</option>
+      <option value="baixa">Baixa</option>
+    </select>
+    <button type="submit">Cadastrar</button>
+  </form>
+  
+  <a href="/pagina/tarefas">Voltar</a>
+</body>
+</html>
